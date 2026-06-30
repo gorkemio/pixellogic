@@ -1,0 +1,112 @@
+/* Pixel Logic Design System Variables & Base Tokens */
+
+:root {
+  /* Common typography and sizing properties */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Dark Theme Tokens (Default) */
+  --color-bg: hsl(220, 20%, 8%);
+  --color-surface: hsl(220, 16%, 14%);
+  --color-surface-hover: hsl(220, 14%, 20%);
+  --color-border: hsl(220, 12%, 22%);
+  --color-border-active: hsl(220, 10%, 32%);
+  
+  --color-text-primary: hsl(210, 20%, 94%);
+  --color-text-secondary: hsl(210, 10%, 65%);
+  --color-text-muted: hsl(210, 8%, 42%);
+  --color-text-resolved: hsl(210, 8%, 28%);
+
+  /* Game Board States (Dark Mode) */
+  --cell-bg-unknown: hsl(220, 15%, 16%);
+  --cell-bg-hover: hsl(220, 12%, 24%);
+  --cell-bg-filled: hsl(190, 75%, 46%); /* Calm, premium teal/cyan */
+  --cell-text-mark: hsl(210, 12%, 75%);
+  --cell-border: hsl(220, 15%, 12%);
+  
+  --color-hint-outline: hsl(265, 80%, 65%); /* Violet/pale purple hint pulse */
+  --color-focus-ring: hsl(42, 90%, 60%);   /* Calming pale gold outline for keyboard navigation */
+  --color-accent: hsl(190, 75%, 46%);
+}
+
+/* Light Theme Variables */
+:root.light-theme {
+  --color-bg: hsl(210, 20%, 96%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-surface-hover: hsl(210, 16%, 92%);
+  --color-border: hsl(210, 14%, 86%);
+  --color-border-active: hsl(210, 12%, 75%);
+  
+  --color-text-primary: hsl(220, 20%, 12%);
+  --color-text-secondary: hsl(220, 10%, 35%);
+  --color-text-muted: hsl(220, 8%, 55%);
+  --color-text-resolved: hsl(220, 8%, 76%);
+
+  /* Game Board States (Light Mode) */
+  --cell-bg-unknown: hsl(210, 16%, 88%);
+  --cell-bg-hover: hsl(210, 14%, 82%);
+  --cell-bg-filled: hsl(200, 70%, 40%); /* Richer slate cyan */
+  --cell-text-mark: hsl(220, 12%, 35%);
+  --cell-border: hsl(210, 16%, 92%);
+
+  --color-hint-outline: hsl(265, 75%, 55%);
+  --color-focus-ring: hsl(35, 85%, 50%);
+  --color-accent: hsl(200, 70%, 40%);
+}
+
+/* Base Accessibility rules */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Animation Keyframes */
+@keyframes cell-fill-settle {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hint-pulse-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px var(--color-hint-outline);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 8px 4px var(--color-hint-outline);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes modal-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-resolved {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
